@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScheduLogic - CPU Scheduling Visualization System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs"></div>
+    <div class="container main-layout">
+        <header class="fade-in">
+            <h1 class="gradient-text">ScheduLogic</h1>
+            <p class="subtitle">CPU Scheduling Visualization System</p>
+        </header>
+
+        <div class="menu-instruction fade-in" id="menuInstruction" style="animation-delay: 0.1s;">
+            <p>Select an Algorithm to Begin</p>
+        </div>
+
+        <!-- Main Menu -->
+        <nav class="main-menu fade-in" id="mainMenu" style="animation-delay: 0.2s;">
+            <button class="algo-card" onclick="showSection('fcfs')">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,6V12L16,15L16.7,13.8L12.5,11.3V6H11Z" /></svg>
+                </div>
+                <h3>FCFS</h3>
+                <span>First Come First Serve</span>
+                <div class="type-badge">[ NON-PREEMPTIVE ]</div>
+                <p>Processes execute based on arrival order.</p>
+                <div class="primary-btn">Start</div>
+            </button>
+            <button class="algo-card" onclick="showSection('sjf')">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M15,1H9V3H15V1M11,14H13V8H11V14M19.03,7.39L20.45,5.97C20,5.46 19.55,5 19.04,4.56L17.62,5.97C16.07,4.74 14.12,4 12,4A9,9 0 0,0 3,13A9,9 0 0,0 12,22C17,22 21,18 21,13C21,10.88 20.26,8.93 19.03,7.39M12,20A7,7 0 0,1 5,13A7,7 0 0,1 12,6A7,7 0 0,1 19,13A7,7 0 0,1 12,20Z" /></svg>
+                </div>
+                <h3>SJF</h3>
+                <span>Shortest Job First</span>
+                <div class="type-badge">[ NON-PREEMPTIVE ]</div>
+                <p>Processes with the shortest burst time execute first.</p>
+                <div class="primary-btn">Start</div>
+            </button>
+            <button class="algo-card" onclick="showSection('priority')">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M5,16L3,5L8.5,10L12,4L15.5,10L21,5L19,16H5M19,19A1,1 0 0,1 18,20H6A1,1 0 0,1 5,19V18H19V19Z" /></svg>
+                </div>
+                <h3>PS</h3>
+                <span>Priority Scheduling</span>
+                <div class="type-badge">[ PREEMPTIVE ]</div>
+                <p>Higher-priority processes execute before lower-priority processes.</p>
+                <div class="primary-btn">Start</div>
+            </button>
+            <button class="algo-card" onclick="showSection('rr')">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12,4V1L8,5L12,9V6A8,8 0 0,1 20,14A8,8 0 0,1 12,22A8,8 0 0,1 4,14H2A10,10 0 0,0 12,24A10,10 0 0,0 22,14A10,10 0 0,0 12,4Z" /></svg>
+                </div>
+                <h3>RR</h3>
+                <span>Round Robin</span>
+                <div class="type-badge">[ TIME QUANTUM ]</div>
+                <p>CPU time is allocated using a configurable time quantum.</p>
+                <div class="primary-btn">Start</div>
+            </button>
+        </nav>
+
+        <section class="features-section fade-in" id="featuresSection" style="animation-delay: 0.4s;">
+            <h2 class="gradient-text">Why Choose ScheduLogic?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>✓ Interactive Gantt Charts</h4>
+                    <p>Generate dynamic visual CPU execution timelines with precise timing data.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>✓ Performance Analysis</h4>
+                    <p>Automatically calculate AWT and ATT using standard OS textbook formulas.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>✓ Multiple Algorithms</h4>
+                    <p>Supports FCFS, SJF, Priority Scheduling, and Round Robin simulations.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>✓ Real-Time Visualization</h4>
+                    <p>Observe process execution behavior clearly with automated chart generation.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>✓ Input Validation</h4>
+                    <p>Strict data verification prevents invalid scheduling inputs and runtime errors.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>✓ Modern Interface</h4>
+                    <p>Professional design with a responsive dashboard optimized for all devices.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="system-overview glass-card fade-in" id="overviewCard" style="animation-delay: 0.6s;">
+            <div class="overview-item">
+                <h4>System Capabilities</h4>
+                <ul>
+                    <li>Supported Algorithms: 4</li>
+                    <li>Scheduling Types: Non-Preemptive, Preemptive</li>
+                    <li>Visualization: Gantt Chart Generation</li>
+                </ul>
+            </div>
+            <div class="overview-item">
+                <h4>Performance Metrics</h4>
+                <ul>
+                    <li>Waiting Time / Turnaround Time</li>
+                    <li>Average Waiting Time (AWT)</li>
+                    <li>Average Turnaround Time (ATT)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Algorithm Section -->
+        <section id="algoSection" class="hidden">
+            <div class="section-header">
+                <button class="back-btn" onclick="hideSection()">← Dashboard</button>
+                <button class="reset-btn" onclick="resetCurrentAlgo()">Reset System</button>
+            </div>
+
+            <div class="glass-card algo-info-card">
+                <h2 id="algoTitle" class="gradient-text"></h2>
+                <div id="algoType" class="type-badge"></div>
+                <p id="algoFormula" class="algo-formula"></p>
+            </div>
+
+            <div class="glass-card input-section">
+                <h3>Step 1: Configuration</h3>
+                <div class="input-group">
+                    <label for="processCount">Number of Processes:</label>
+                    <input type="number" id="processCount" min="1" >
+                </div>
+                <div id="rrInput" class="input-group hidden">
+                    <label for="timeQuantum">Time Quantum:</label>
+                    <input type="number" id="timeQuantum" min="1" placeholder="TQ Value">
+                </div>
+                <button class="primary-btn" onclick="generateTable()">Generate Table</button>
+            </div>
+
+            <div id="tableContainer" class="hidden glass-card">
+                <h3>Step 2: Process Data</h3>
+                <div class="table-scroll">
+                    <table id="inputTable">
+                        <thead>
+                            <tr id="tableHeader"></tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                <button class="calculate-btn" onclick="calculate()">Calculate</button>
+            </div>
+
+            <div id="resultsArea" class="hidden fade-in">
+                <div class="results-header">
+                    <h2 class="gradient-text">Results</h2>
+                </div>
+                
+                <h3>Gantt Chart</h3>
+                <div id="ganttChart" class="gantt-container"></div>
+                
+                <div class="results-grid">
+                    <div class="glass-card">
+                        <h3>Performance Metrics</h3>
+                        <table id="resultTable">
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>CT</th>
+                                    <th>TAT</th>
+                                    <th>WT</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultBody"></tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <span>Avg Waiting Time</span>
+                            <h2 id="awt">0</h2>
+                            <small>ms</small>
+                        </div>
+                        <div class="stat-card">
+                            <span>Avg Turnaround Time</span>
+                            <h2 id="att">0</h2>
+                            <small>ms</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="fade-in">
+            <div class="footer-content">
+                <h3>ScheduLogic v1.0</h3>
+                <p>CPU Scheduling Visualization System • Operating Systems Project</p>
+                <p class="dev-by">Developed By: Glairisha Isidro / DCS3A</p>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
